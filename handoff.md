@@ -2,9 +2,14 @@
 
 **Last updated:** Dec 22, 2026. Written by Claude Code.
 
+## Live, Dec 22
+- The site is live at https://gut-vs-data.vercel.app
+- The first automatic daily run has not been checked yet
+- Older sections below describe the state before launch
+
 ## Done
 - Problem and logic pages
-- Both models, backtest, 18 passing tests
+- Both models, backtest, 19 passing tests
 - An independent audit on Dec 21, with every must-fix item fixed
 - Database schema with tipoff locks, tested on a local Postgres engine
 - Daily job, tested as a dry run
@@ -58,9 +63,7 @@
 - README "How it was built" is public. Read it before making the repo public
 
 ## Not done
-- No deploy and no Vercel project. The code is in the private GitHub repo, which has no secrets yet
-- `.github/workflows/daily.yml` has never run, so new predictions only appear when `sync.py` is run by hand
-- Not checked on a real phone, only at 390px in Chrome
+- Not yet confirmed on a real phone
 
 ## Known limits
 - GitHub can start scheduled jobs late, and turns them off after 60 days with no activity in a public repo. Check the Actions tab if predictions stop
@@ -68,6 +71,4 @@
 - Without accounts, a visitor can clear their browser and pick again
 
 ## Exact next step
-Look over the site at http://localhost:3000. Then, only with the owner's yes, BUILD_STEPS.md step 6 (go live):
-1. Add SUPABASE_URL and SUPABASE_SECRET_KEY as GitHub Actions secrets and run "Daily predictions" by hand. Until then new games get no predictions.
-2. Import the repo in Vercel with root directory `web` and the same two values.
+Check that the first automatic "Daily predictions" run is green and saved new predictions. Then write db/02_scoreboard.sql by hand.
