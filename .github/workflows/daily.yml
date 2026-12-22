@@ -1,0 +1,29 @@
+name: Daily predictions
+on:
+  schedule:            # UTC. The source file updated at 12:36 UTC on Dec 21, 2026.
+    - cron: "20 13 * * *"
+    - cron: "50 15 * * *"
+  workflow_dispatch:
+concurrency: daily
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/cache@v6
+        with:
+          path: data
+          key: nba-past-seasons-v1
+      - run: pip install -r requirements.txt
+      # The second run of the morning is the last one, so it predicts whatever is left.
+      - run: python pipeline/sync.py ${{ github.event.schedule == '50 15 * * *' && '--last-run' || '' }}
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}

@@ -1,0 +1,13 @@
+data/
+out/
+.env
+.env.*
+!.env.example
+node_modules/
+.next/
+.vercel/
+__pycache__/
+.pytest_cache/
+.venv/
+.DS_Store
+CLAUDE.local.md
