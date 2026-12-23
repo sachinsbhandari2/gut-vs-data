@@ -39,7 +39,7 @@ Built in December 2026 with Cursor and Claude Code.
 
 **What AI did.** Claude wrote the models, the tests, the daily job, the website and the database setup SQL. The must-fix items from the audits were fixed.
 
-**Not written yet.** The scoreboard query. I'm writing that SQL by hand, so the live record shows "coming soon" for now.
+**Not written yet.** The scoreboard query. I plan to write that SQL by hand, so the live record shows "coming soon" for now.
 
 ## Stack
 Python and scikit-learn for the models, Supabase (Postgres) for the data, GitHub Actions for the daily job, and Next.js on Vercel for the site.
